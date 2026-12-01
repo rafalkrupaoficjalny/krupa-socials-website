@@ -1,0 +1,422 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KRUPA Socials – profesjonalna obsługa social media, strategia komunikacji i content marketing dla firm.">
+  <meta name="theme-color" content="#100b1d">
+  <title>KRUPA Socials | Social Media & Marketing</title>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #100b1d;
+      color: #fff;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    header {
+      padding: 22px 0;
+      border-bottom: 1px solid #30243f;
+      position: sticky;
+      top: 0;
+      background: rgba(16,11,29,.95);
+      z-index: 10;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .logo span { color: #a879ff; }
+
+    .links {
+      display: flex;
+      gap: 25px;
+      align-items: center;
+    }
+
+    .links a:hover { color: #b58aff; }
+
+    .menu-btn {
+      display: none;
+      background: none;
+      color: white;
+      border: 0;
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    .hero {
+      padding: 110px 0 100px;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 50% 20%, #48226e 0%, #100b1d 65%);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 7px 16px;
+      border: 1px solid #8e5bd0;
+      border-radius: 30px;
+      color: #c5a5ff;
+      margin-bottom: 25px;
+      font-size: 13px;
+    }
+
+    h1 {
+      font-size: clamp(38px, 6vw, 68px);
+      line-height: 1.1;
+      max-width: 900px;
+      margin: 0 auto 25px;
+    }
+
+    h1 span { color: #b58aff; }
+
+    .hero p {
+      max-width: 680px;
+      margin: auto;
+      color: #c4bdce;
+      font-size: 18px;
+    }
+
+    .button {
+      display: inline-block;
+      background: linear-gradient(110deg, #8546d8, #b27aff);
+      color: white;
+      padding: 15px 28px;
+      border-radius: 9px;
+      font-weight: bold;
+      margin: 30px 8px 0;
+      transition: .2s;
+    }
+
+    .button:hover { transform: translateY(-3px); }
+
+    .button-outline {
+      background: transparent;
+      border: 1px solid #9671c5;
+    }
+
+    section { padding: 85px 0; }
+
+    .section-title {
+      text-align: center;
+      font-size: 36px;
+      margin-bottom: 15px;
+    }
+
+    .section-desc {
+      text-align: center;
+      color: #bcb3c9;
+      max-width: 680px;
+      margin: 0 auto 45px;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: #1d142b;
+      border: 1px solid #38264d;
+      border-radius: 16px;
+      padding: 30px;
+      transition: .2s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: #a879ff;
+    }
+
+    .card .symbol {
+      font-size: 32px;
+      margin-bottom: 15px;
+    }
+
+    .card h3 { margin-bottom: 12px; }
+
+    .card p { color: #c4bdce; }
+
+    .about {
+      background: #191225;
+    }
+
+    .about-content {
+      max-width: 800px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .about-content p {
+      color: #c4bdce;
+      margin-top: 18px;
+    }
+
+    .portfolio-note {
+      background: #251735;
+      padding: 28px;
+      border-radius: 14px;
+      border: 1px solid #593a7b;
+      text-align: center;
+      color: #d7c6ec;
+    }
+
+    .contact {
+      text-align: center;
+      background: linear-gradient(180deg, #100b1d, #29143e);
+    }
+
+    .contact p {
+      color: #d0c6dc;
+      margin: 12px 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #a89bb8;
+      border-top: 1px solid #30243f;
+      font-size: 13px;
+    }
+
+    @media (max-width: 700px) {
+      .menu-btn { display: block; }
+
+      .links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        right: 0;
+        background: #1b1228;
+        padding: 25px;
+        flex-direction: column;
+      }
+
+      .links.open { display: flex; }
+
+      .services { grid-template-columns: 1fr; }
+
+      .hero { padding: 75px 0; }
+
+      section { padding: 60px 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <nav class="container">
+    <a class="logo" href="#home">KRUPA <span>Socials</span></a>
+
+    <button class="menu-btn" id="menuBtn"
+      aria-label="Otwórz menu" aria-expanded="false">☰</button>
+
+    <div class="links" id="navLinks">
+      <a href="#home">Start</a>
+      <a href="#services">Usługi</a>
+      <a href="#about">O mnie</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#contact">Kontakt</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="tag">STRATEGIA • CONTENT • SOCIAL MEDIA</div>
+
+      <h1>
+        Twoja marka zasługuje na
+        <span>więcej niż zwykłe posty.</span>
+      </h1>
+
+      <p>
+        Pomagam firmom budować profesjonalny wizerunek,
+        komunikować wartość swoich usług i rozwijać obecność
+        w mediach społecznościowych.
+      </p>
+
+      <a class="button" href="#contact">Porozmawiajmy o współpracy</a>
+      <a class="button button-outline" href="#services">Poznaj ofertę</a>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <h2 class="section-title">Co możemy zrobić dla Twojej marki?</h2>
+      <p class="section-desc">
+        Przemyślana komunikacja, profesjonalne treści
+        i spójny wizerunek Twojej firmy.
+      </p>
+
+      <div class="services">
+        <article class="card">
+          <div class="symbol">📱</div>
+          <h3>Social Media</h3>
+          <p>
+            Planowanie i prowadzenie komunikacji
+            na Facebooku i Instagramie.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="symbol">💼</div>
+          <h3>LinkedIn B2B</h3>
+          <p>
+            Profesjonalna komunikacja firmowa
+            i budowanie relacji biznesowych.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="symbol">🎨</div>
+          <h3>Content & Grafika</h3>
+          <p>
+            Tworzenie postów, grafik i materiałów
+            promocyjnych dopasowanych do marki.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="symbol">📊</div>
+          <h3>Strategia</h3>
+          <p>
+            Plan komunikacji dopasowany
+            do celów i odbiorców firmy.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="symbol">✍️</div>
+          <h3>Copywriting</h3>
+          <p>
+            Teksty, nagłówki i komunikaty,
+            które pokazują wartość oferty.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="symbol">🚀</div>
+          <h3>Audyt profilu</h3>
+          <p>
+            Analiza obecności marki w social media
+            i wskazanie obszarów do poprawy.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="container about-content">
+      <h2 class="section-title">Poznaj KRUPA Socials</h2>
+      <p>
+        Nazywam się Rafał Krupa. Rozwijam KRUPA Socials,
+        aby pomagać firmom lepiej prezentować swoją ofertę
+        i budować profesjonalną komunikację w internecie.
+      </p>
+      <p>
+        Stawiam na indywidualne podejście, regularność,
+        estetykę i treści odpowiadające na rzeczywiste
+        potrzeby odbiorców.
+      </p>
+    </div>
+  </section>
+
+  <section id="portfolio">
+    <div class="container">
+      <h2 class="section-title">Nasze portfolio</h2>
+      <p class="section-desc">
+        Przykłady projektów i realizacji KRUPA Socials.
+      </p>
+      <div class="portfolio-note">
+        <h3>Pracujemy nad naszym portfolio</h3>
+        <p>
+          Wkrótce zaprezentujemy tutaj wybrane projekty,
+          materiały marketingowe i przykłady audytów.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="container">
+      <h2 class="section-title">Porozmawiajmy o Twojej marce</h2>
+      <p>
+        Chcesz uporządkować komunikację swojej firmy
+        i profesjonalnie rozwijać social media?
+      </p>
+
+      <p>
+        <strong>Telefon:</strong>
+        <a href="tel:+48690991700">690 991 700</a>
+      </p>
+
+      <p>
+        <strong>E-mail:</strong>
+        <a href="mailto:rafal.krupa.oficjalny@gmail.com">
+          rafal.krupa.oficjalny@gmail.com
+        </a>
+      </p>
+
+      <a class="button"
+        href="mailto:rafal.krupa.oficjalny@gmail.com?subject=Zapytanie%20o%20wspolprace">
+        Napisz do mnie
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © <span id="year"></span> KRUPA Socials. Wszelkie prawa zastrzeżone.
+</footer>
+
+<script>
+  const menuBtn = document.getElementById("menuBtn");
+  const navLinks = document.getElementById("navLinks");
+
+  menuBtn.addEventListener("click", () => {
+    const opened = navLinks.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", opened);
+  });
+
+  navLinks.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+</script>
+
+</body>
+</html>
